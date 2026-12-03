@@ -7,5 +7,5 @@ return [
     'db_port' => 3306,
     'site_url' => 'https://vast-lightseagreen-lyrebird-76.hostingersite.com',
     'setup_key' => '-riV6jRDoivfq6tM1NtDBg5RXgsFcAC8',
-    'debug' => true,
+    'debug' => false,
 ];
