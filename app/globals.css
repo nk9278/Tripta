@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  overflow-x: hidden; font-size: 1.0625rem; line-height: 1.65;
+}
+::selection { background: #FFC033; color: #1A1D2E; }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: #1A1D2E; }
+a, button { cursor: pointer; }
+:focus-visible { outline: 3px solid #6D5DF5; outline-offset: 3px; border-radius: 10px; }
+
+/* highlighter swash behind key words (Kinedu-style) */
+.hl { position: relative; z-index: 0; white-space: nowrap; }
+.hl::after {
+  content: ""; position: absolute; z-index: -1; left: -.12em; right: -.12em; bottom: .04em; height: .5em;
+  background: var(--hl, #FFC033); border-radius: .25em; transform-origin: left; transform: scaleX(0) rotate(-1deg);
+  animation: sweep .9s .4s cubic-bezier(.22,1,.36,1) forwards;
+}
+.hl-violet { --hl: #CFC9FF; } .hl-coral { --hl: #FFC9C9; } .hl-sky { --hl: #BFE0FB; } .hl-mint { --hl: #BDEBD8; } .hl-saffron { --hl: #FFD3A1; }
+.hl-ul { text-decoration: underline; text-decoration-color: #2B8BE4; text-decoration-thickness: 5px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+
+/* section label */
+.eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #B84A00; }
+
+/* buttons: pill shaped, saffron is the single action colour */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 52px; padding: .85rem 1.7rem;
+  border-radius: 999px; font-weight: 800; font-size: .98rem; line-height: 1.2; text-decoration: none;
+  transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .25s, background .2s;
+}
+.btn-primary { background: #FF8A1F; color: #1A1D2E; box-shadow: 0 12px 30px -10px rgba(255,138,31,.55); }
+.btn-primary:hover { background: #F57A08; transform: translateY(-2px); box-shadow: 0 18px 34px -10px rgba(255,138,31,.7); }
+.btn-primary:active { transform: translateY(0) scale(.98); }
+.btn-outline { background: #fff; color: #1A1D2E; border: 2px solid #1A1D2E; }
+.btn-outline:hover { background: #1A1D2E; color: #fff; transform: translateY(-2px); }
+.btn-light { background: #fff; color: #1A1D2E; }
+.btn-light:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(0,0,0,.4); }
+.link-arrow { display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; color: #1A1D2E; text-decoration: underline; text-decoration-color: #FF8A1F; text-decoration-thickness: 3px; text-underline-offset: 6px; min-height: 44px; transition: gap .25s; }
+.link-arrow:hover { gap: .8rem; }
+
+/* cards: big radius, soft shadow, gentle lift */
+.card { background: #fff; border: 1px solid #E7E3DA; border-radius: 28px; box-shadow: 0 10px 40px -18px rgba(26,29,46,.18); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -22px rgba(26,29,46,.32); }
+.tint-violet { background: #EEECFF; } .tint-coral { background: #FFECEC; } .tint-sky { background: #E6F2FD; } .tint-sun { background: #FFF6DB; } .tint-mint { background: #E3F6EE; } .tint-saffron { background: #FFF0DF; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .28rem .8rem; font-size: .76rem; font-weight: 800; letter-spacing: .02em; }
+.chip-violet { background: #EEECFF; color: #4A3BD1; } .chip-coral { background: #FFECEC; color: #C23A3A; } .chip-sky { background: #E6F2FD; color: #1763B0; } .chip-sun { background: #FFF6DB; color: #8A5A00; } .chip-mint { background: #E3F6EE; color: #0E7A54; } .chip-saffron { background: #FFF0DF; color: #B84A00; }
+
+/* floating pastel orbs (their only continuous motion) */
+.orb { position: absolute; border-radius: 999px; pointer-events: none; filter: blur(2px); }
+.orb-1 { animation: orb1 16s ease-in-out infinite; } .orb-2 { animation: orb2 20s ease-in-out infinite; }
+
+/* entrance animations that play on first paint (no JavaScript needed) */
+.rise { animation: rise .9s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
+.page-in { animation: rise .55s cubic-bezier(.22,1,.36,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+
+/* long-form article text */
+.prose-fy { font-size: 1.14rem; line-height: 1.85; color: #1A1D2E; }
+.prose-fy > * + * { margin-top: 1.3em; }
+.prose-fy h2 { font-size: 1.9rem; margin-top: 2em; }
+.prose-fy h3 { font-size: 1.4rem; margin-top: 1.6em; }
+.prose-fy a { color: #4A3BD1; text-decoration: underline; text-decoration-color: #FF8A1F; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.prose-fy blockquote { border-radius: 24px; background: #FFF6DB; padding: 1.4rem 1.6rem; font-weight: 700; font-size: 1.25rem; line-height: 1.5; }
+.prose-fy ul { list-style: disc; padding-left: 1.4rem; } .prose-fy ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-fy img { border-radius: 24px; }
+.prose-fy hr { border: 0; height: 2px; background: #E7E3DA; margin: 2.4em 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .hl::after { transform: scaleX(1) rotate(-1deg); }
+}
+
+/* keyframes are declared here (not only in tailwind.config) so they are always shipped */
+@keyframes sweep { from { transform: scaleX(0) rotate(-1deg); } to { transform: scaleX(1) rotate(-1deg); } }
+@keyframes orb1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18px, -26px) scale(1.06); } }
+@keyframes orb2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-22px, 20px) scale(1.08); } }
+
+/* Devanagari (Hindi, Marathi): use the Devanagari face, no tracking, more generous line height */

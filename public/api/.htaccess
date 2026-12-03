@@ -1,0 +1,13 @@
+# Tripta Tarunesh API: send every request to index.php
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+# Never serve configuration or internals
+<FilesMatch "^(config\.local\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Cache-Control "no-store"
+</IfModule>

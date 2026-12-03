@@ -1,0 +1,67 @@
+# Tripta Tarunesh: Apache rules for Hostinger shared hosting (placed in public_html next to index files)
+Options -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Always HTTPS
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. One address per page: /en/about/ becomes /about/
+RewriteRule ^en(/.*)?$ $1 [L,R=301]
+
+# 3. These folders are served as they are
+RewriteRule ^(api|admin|uploads|_next|photos)(/|$) - [L]
+
+# 4. Old addresses from earlier versions of the site
+RewriteRule ^services/?$ /work-with-schools/ [L,R=301]
+RewriteRule ^blog/?$ /articles/ [L,R=301]
+RewriteRule ^blog/([^/]+)/?$ /articles/$1/ [L,R=301]
+RewriteRule ^writing/?$ /anubhuti/ [L,R=301]
+
+# 5. Articles and events created in the admin have no pre-built page: open the shared "view" page.
+RewriteCond %{DOCUMENT_ROOT}/en/articles/$1/index.html !-f
+RewriteRule ^articles/([^/]+)/?$ /en/articles/view/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/articles/$1/index.txt !-f
+RewriteRule ^articles/([^/]+)/index\.txt$ /en/articles/view/index.txt [L]
+RewriteCond %{DOCUMENT_ROOT}/en/gallery/$1/index.html !-f
+RewriteRule ^gallery/([^/]+)/?$ /en/gallery/view/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/gallery/$1/index.txt !-f
+RewriteRule ^gallery/([^/]+)/index\.txt$ /en/gallery/view/index.txt [L]
+
+# 6. Everything else lives under /en internally
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /en/$1 [L]
+RewriteRule ^$ /en/ [L]
+</IfModule>
+
+ErrorDocument 404 /en/404/index.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(?:webp|jpg|jpeg|png|gif|svg|woff2|css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(?:html|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Never expose these
+<FilesMatch "(^\.|\.(?:sql|md|log|bak|env)$)">
+  Require all denied
+</FilesMatch>
+<Files ".htaccess">
+  Require all denied
+</Files>
